@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Scratch Page</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+    <link href="css/fromscratch.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero-block" id="top">
+            <h1>Scratch Cooking Lab</h1>
+            <p>Cooking is a hobby, a science, and a creative challenge. It brings people together, honors great ingredients, and turns simple ideas into memorable meals.</p>
+            <nav class="nav-links">
+                <a href="index.html">Back to professional pages</a>
+                <a href="#recipe-guide">Jump to recipe guide</a>
+                <a href="pool.html">Go to pool game</a>
+            </nav>
+        </header>
+
+        <section class="intro-block">
+            <div class="text-box">
+                <h2>Why cooking fascinates me</h2>
+                <p>From simple ingredients to a plated meal, cooking combines flavor, texture, and timing. A strong recipe is part planning, part improvisation, and part presentation.</p>
+            </div>
+            <div class="image-box">
+                <img src="assets/img/backgroundaesthetic5.jpg" alt="Professional kitchen staff working together" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512058564366-c9e3f76d4556?auto=format&fit=crop&w=1200&q=80';" />
+            </div>
+        </section>
+
+        <section class="recipe-block" id="recipe-guide">
+            <div class="recipe-card">
+                <h2>How to Make a Steak</h2>
+                <p>Follow this mini workflow. Each step walks through the essentials for seasoning, searing, and resting a perfect steak.</p>
+                <ol>
+                    <li>
+                        Gather ingredients:
+                        <ul>
+                            <li>1 steak (ribeye, sirloin, or filet)</li>
+                            <li>Salt and pepper</li>
+                            <li>2 tablespoons butter</li>
+                            <li>Fresh rosemary or thyme (optional)</li>
+                        </ul>
+                    </li>
+                    <li>Preheat the pan until it is very hot and sear the steak for 2-3 minutes per side.</li>
+                    <li>Add butter and herbs, then baste the steak while cooking until it reaches the desired doneness.</li>
+                    <li>Rest the steak for several minutes before slicing and serving.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="dish-table-block">
+            <div class="recipe-card">
+                <h2>Interactive Dish Ingredients Table</h2>
+                <p>Type a dish name below to filter the table and see the ingredients that go into each recipe.</p>
+                <input id="dishSearch" class="dish-filter" type="text" placeholder="Search dishes..." oninput="filterDishes()" />
+                <div class="table-responsive table-scroll">
+                    <table id="dishIngredientsTable">
+                        <thead>
+                            <tr>
+                                <th>Dish</th>
+                                <th>Ingredients</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="intro-block">
+            <div class="image-box">
+                <img src="assets/img/backgroundaesthetic2.jpg" alt="Busy kitchen staff working together" onerror="this.onerror=null; this.src='assets/img/post-sample-image.jpg';" />
+            </div>
+            <div class="text-box">
+                <h2>Kitchen teamwork</h2>
+                <p>This image captures the energy of a professional kitchen crew working together during service. The photo adds a real-world cooking atmosphere to the page.</p>
+            </div>
+        </section>
+
+        <section class="video-block">
+            <h2>Cooking Technique Video</h2>
+            <p>Here is an embedded YouTube video showing how to make a steak.</p>
+            <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/AmC9SmCBUj4" title="Fresh pasta cooking video" allowfullscreen></iframe>
+            </div>
+            <a class="anchor-link" href="#nutrition-data">Jump to the Tableau nutrition graph</a>
+        </section>
+
+        <section class="tableau-block" id="nutrition-data">
+            <h2>Interactive Tableau: Food Data</h2>
+            <p>This Tableau visualization is embedded live and interactive, so you can explore the data directly.</p>
+            <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+            <div class="tableau-container">
+              <tableau-viz
+                src="https://public.tableau.com/views/Foodhardship/OverallRates"
+                width="100%"
+                height="800">
+              </tableau-viz>
+            </div>
+        </section>
+
+        <footer class="footer-block">
+            <p><a href="index.html">Return to the professional page</a>.</p>
+            <p style="margin-top: 12px; font-size: 0.95rem; color: #6c757d;">© 2026 John James Scratch Cooking Lab</p>
+        </footer>
+    </div>
+    <script>
+      function filterDishes() {
+        var filter = document.getElementById('dishSearch').value.toLowerCase();
+        var rows = document.querySelectorAll('#dishIngredientsTable tbody tr');
+        rows.forEach(function(row) {
+          var dish = row.querySelector('td').textContent.toLowerCase();
+          row.style.display = dish.indexOf(filter) > -1 ? '' : 'none';
+        });
+      }
+
+      function populateDishTable() {
+        var dishData = [
+          ['Spaghetti Carbonara', 'Spaghetti, eggs, pancetta, pecorino cheese, black pepper'],
+          ['Chicken Stir Fry', 'Chicken breast, soy sauce, garlic, broccoli, sesame oil'],
+          ['Caprese Salad', 'Tomatoes, fresh mozzarella, basil, olive oil, balsamic glaze'],
+          ['Veggie Tacos', 'Corn tortillas, black beans, avocado, cabbage, salsa'],
+          ['Lemon Tart', 'Lemon curd, butter, pastry crust, sugar, eggs'],
+          ['Beef Chili', 'Ground beef, kidney beans, tomatoes, chili powder, onion, garlic'],
+          ['Greek Salad', 'Cucumber, tomatoes, feta cheese, olives, red onion, olive oil'],
+          ['Avocado Toast', 'Sourdough bread, avocado, lemon juice, sea salt, red pepper flakes'],
+          ['Miso Soup', 'Dashi broth, miso paste, tofu, green onions, wakame'],
+          ['BBQ Pulled Pork', 'Pork shoulder, barbecue sauce, buns, coleslaw, smoked paprika'],
+          ['Shrimp Pad Thai', 'Rice noodles, shrimp, tamarind sauce, peanuts, bean sprouts'],
+          ['Margarita Pizza', 'Pizza dough, tomato sauce, mozzarella, basil, olive oil'],
+          ['Ramen Bowl', 'Ramen noodles, broth, pork belly, soft boiled egg, scallions'],
+          ['Beef Bourguignon', 'Beef chuck, red wine, mushrooms, carrots, pearl onions'],
+          ['Fried Rice', 'Rice, eggs, peas, carrots, soy sauce, sesame oil'],
+          ['Caesar Salad', 'Romaine lettuce, croutons, parmesan, Caesar dressing'],
+          ['Tomato Soup', 'Tomatoes, onion, garlic, vegetable broth, cream'],
+          ['French Toast', 'Bread, eggs, milk, cinnamon, maple syrup'],
+          ['Baked Salmon', 'Salmon fillets, lemon, dill, butter, garlic'],
+          ['Beef Tacos', 'Taco shells, ground beef, lettuce, cheese, salsa'],
+          ['Pesto Pasta', 'Pasta, basil, pine nuts, garlic, parmesan, olive oil'],
+          ['Chicken Curry', 'Chicken, curry powder, coconut milk, tomatoes, ginger'],
+          ['Apple Pie', 'Apples, sugar, cinnamon, pastry crust, butter'],
+          ['Mushroom Risotto', 'Arborio rice, mushrooms, white wine, parmesan, broth'],
+          ['Falafel Wrap', 'Chickpeas, parsley, garlic, pita, tahini sauce'],
+          ['BLT Sandwich', 'Bacon, lettuce, tomato, mayo, bread'],
+          ['Vegetable Stir Fry', 'Mixed vegetables, soy sauce, garlic, ginger, sesame oil'],
+          ['Beef Burger', 'Burger patty, bun, lettuce, tomato, cheese'],
+          ['Clam Chowder', 'Clams, potatoes, cream, celery, onion'],
+          ['Sushi Roll', 'Sushi rice, nori, cucumber, avocado, raw fish'],
+          ['Chicken Alfredo', 'Fettuccine, chicken, cream, parmesan, garlic'],
+          ['Tuna Salad', 'Tuna, mayo, celery, onion, lettuce'],
+          ['Eggplant Parmesan', 'Eggplant, tomato sauce, mozzarella, parmesan'],
+          ['Pancakes', 'Flour, milk, eggs, baking powder, maple syrup'],
+          ['Beef Stew', 'Beef, potatoes, carrots, onion, beef broth'],
+          ['Shrimp Scampi', 'Shrimp, garlic, butter, lemon, parsley'],
+          ['Grilled Cheese', 'Bread, cheddar cheese, butter'],
+          ['Cobb Salad', 'Chicken, bacon, egg, avocado, blue cheese, lettuce'],
+          ['Vegetable Soup', 'Carrots, celery, tomatoes, broth, beans'],
+          ['Chicken Quesadilla', 'Tortillas, chicken, cheese, peppers, onions'],
+          ['Pork Schnitzel', 'Pork cutlets, breadcrumbs, eggs, flour, lemon'],
+          ['Chocolate Mousse', 'Chocolate, eggs, sugar, cream, vanilla'],
+          ['Burrito Bowl', 'Rice, beans, chicken, salsa, avocado'],
+          ['Pad See Ew', 'Rice noodles, broccoli, egg, soy sauce, pork'],
+          ['Gazpacho', 'Tomatoes, cucumber, bell pepper, olive oil, bread'],
+          ['BBQ Ribs', 'Pork ribs, barbecue sauce, brown sugar, spices'],
+          ['Greek Yogurt Parfait', 'Greek yogurt, granola, honey, berries'],
+          ['Lentil Soup', 'Lentils, carrots, onion, celery, vegetable broth'],
+          ['Cheesecake', 'Cream cheese, sugar, eggs, graham cracker crust'],
+          ['Corn Chowder', 'Corn, potatoes, cream, bacon, onions'],
+          ['Shrimp Tacos', 'Shrimp, tortillas, cabbage, lime, crema'],
+          ['Chicken Noodle Soup', 'Chicken, noodles, carrots, celery, broth'],
+          ['Rice Pilaf', 'Rice, broth, onion, garlic, herbs'],
+          ['Barbecue Chicken', 'Chicken, barbecue sauce, brown sugar, paprika'],
+          ['Beef Nachos', 'Tortilla chips, ground beef, cheese, jalapenos, salsa'],
+          ['Vegetable Lasagna', 'Lasagna noodles, ricotta, spinach, tomato sauce, mozzarella'],
+          ['Mango Salsa', 'Mango, red onion, cilantro, lime, jalapeno'],
+          ['Egg Salad Sandwich', 'Eggs, mayo, mustard, bread, lettuce'],
+          ['Pesto Chicken', 'Chicken, basil pesto, tomatoes, mozzarella'],
+          ['Sushi Bowl', 'Rice, avocado, cucumber, seaweed, raw fish, soy sauce'],
+          ['Teriyaki Salmon', 'Salmon, teriyaki sauce, rice, sesame seeds'],
+          ['Butternut Squash Soup', 'Butternut squash, onion, broth, cream, nutmeg'],
+          ['Chicken Caesar Wrap', 'Chicken, romaine, Caesar dressing, wrap'],
+          ['Stuffed Peppers', 'Bell peppers, rice, ground beef, tomato sauce'],
+          ['Baked Ziti', 'Ziti pasta, tomato sauce, ricotta, mozzarella'],
+          ['Garlic Bread', 'Bread, garlic, butter, parsley'],
+          ['Quinoa Salad', 'Quinoa, cucumber, tomato, feta, lemon vinaigrette'],
+          ['Beef Tostadas', 'Tostada shells, beef, beans, lettuce, cheese'],
+          ['Pork Carnitas', 'Pork, orange juice, cumin, tortillas, cilantro'],
+          ['Spinach Salad', 'Spinach, strawberries, goat cheese, almonds, vinaigrette'],
+          ['Shrimp Cocktail', 'Shrimp, cocktail sauce, lemon'],
+          ['Omelette', 'Eggs, cheese, mushrooms, peppers, onions'],
+          ['Chicken Shawarma', 'Chicken, pita, tahini, cucumber, tomato'],
+          ['Fruit Salad', 'Mixed fruit, mint, honey, lime juice'],
+          ['Sausage Pasta', 'Sausage, pasta, tomato sauce, onions, garlic'],
+          ['Mushroom Soup', 'Mushrooms, onion, broth, cream, thyme'],
+          ['Greek Pita', 'Pita, gyro meat, tomato, onion, tzatziki'],
+          ['Chocolate Brownie', 'Chocolate, butter, sugar, eggs, flour'],
+          ['Fish Tacos', 'Fish, tortillas, cabbage, lime, salsa']
+        ];
+        var tbody = document.querySelector('#dishIngredientsTable tbody');
+        dishData.forEach(function(item) {
+          var row = document.createElement('tr');
+          row.innerHTML = '<td>' + item[0] + '</td><td>' + item[1] + '</td>';
+          tbody.appendChild(row);
+        });
+      }
+      populateDishTable();
+    </script>
+</body>
+</html>

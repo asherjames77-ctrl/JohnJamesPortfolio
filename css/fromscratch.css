@@ -1,0 +1,296 @@
+/* Custom CSS created from scratch for the scratch cooking page */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Open Sans', Arial, sans-serif;
+  color: #212529;
+  background-color: #ffffff;
+}
+
+.page-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-block {
+  padding: 70px 24px 46px;
+  background: #fff;
+  border-radius: 0 0 0 0;
+  border-bottom: 1px solid #dee2e6;
+  text-align: center;
+}
+
+.hero-block h1 {
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 3.6rem;
+  color: #212529;
+  letter-spacing: -0.04em;
+}
+
+.hero-block p {
+  margin: 20px auto 0;
+  max-width: 640px;
+  line-height: 1.7;
+  color: #495057;
+  font-size: 1.05rem;
+}
+
+.nav-links {
+  margin-top: 28px;
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-links a {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #212529;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: #343a40;
+}
+
+.intro-block,
+.recipe-block,
+.dish-table-block,
+.video-block,
+.tableau-block,
+.footer-block {
+  margin-top: 34px;
+}
+
+.intro-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.image-box {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  max-height: 360px;
+}
+
+.image-box img {
+  width: 100%;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text-box,
+.recipe-card,
+.video-block,
+.tableau-block,
+.footer-block {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgba(33, 37, 41, 0.08);
+}
+
+.text-box,
+.recipe-card,
+.video-block,
+.tableau-block {
+  padding: 28px;
+}
+
+.image-box {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.image-box img {
+  width: 100%;
+  display: block;
+}
+
+.recipe-card {
+  border: 1px solid #dee2e6;
+}
+
+.dish-table-block .recipe-card {
+  background: #f8f9fa;
+  border-left: 4px solid #101623;
+}
+
+.dish-filter {
+  width: 100%;
+  max-width: 360px;
+  padding: 0.85rem 1rem;
+  margin-top: 16px;
+  border: 1px solid #ced4da;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  color: #495057;
+}
+
+.table-responsive {
+  width: 100%;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+.table-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.table-scroll table {
+  margin: 0;
+}
+
+#dishIngredientsTable {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ced4da;
+  background: #fff;
+}
+
+#dishIngredientsTable th,
+#dishIngredientsTable td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+#dishIngredientsTable th {
+  text-align: left;
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  color: #212529;
+  background: #e9ecef;
+  border-bottom: 2px solid #ced4da;
+}
+
+#dishIngredientsTable td {
+  color: #495057;
+}
+
+#dishIngredientsTable tr:last-child td {
+  border-bottom: none;
+}
+
+.recipe-card h2,
+.video-block h2,
+.tableau-block h2 {
+  margin-top: 0;
+  font-family: 'Lora', serif;
+  color: #212529;
+}
+
+.recipe-card p,
+.video-block p,
+.tableau-block p,
+.footer-block p,
+.text-box p {
+  color: #495057;
+}
+
+.recipe-card ol,
+.recipe-card ul {
+  margin-top: 20px;
+  padding-left: 1.5rem;
+}
+
+.recipe-card ul {
+  list-style-type: disc;
+  margin-top: 10px;
+}
+
+.video-frame {
+  margin-top: 18px;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+}
+
+.video-frame iframe,
+.tableau-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.anchor-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #101623;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.anchor-link:hover {
+  text-decoration: underline;
+}
+
+.tableau-container {
+  margin-top: 18px;
+  min-height: 620px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+}
+
+.footer-block {
+  text-align: center;
+  padding: 28px;
+  color: #495057;
+  border-top: 1px solid #dee2e6;
+}
+
+.footer-block a {
+  color: #101623;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.footer-block a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background-color: #101623;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #101623;
+  color: #ffffff;
+}
+
+@media (max-width: 980px) {
+  .intro-block {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-block {
+    padding-top: 52px;
+  }
+
+  .hero-block h1 {
+    font-size: 2.7rem;
+  }
+
+  .page-shell {
+    padding: 0 16px 32px;
+  }
+}
